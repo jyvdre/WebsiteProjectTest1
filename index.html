@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StudySync - Procrastination Accountability Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="accountability-hub.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <h1 class="logo">⏱️ StudySync</h1>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Landing Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <h2>Study Together, Succeed Together</h2>
+      <p>Find anonymous study buddies and crush your procrastination with mutual accountability</p>
+      <button class="btn btn-primary" onclick="showSessionPanel()">Start a Study Session</button>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="container">
+      <h2>Why StudySync?</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="icon">🤝</span>
+          <h3>Anonymous Buddies</h3>
+          <p>Find study partners without revealing your identity. Focus on accountability, not judgment.</p>
+        </div>
+        <div class="feature-card">
+          <span class="icon">⏱️</span>
+          <h3>Pomodoro Sessions</h3>
+          <p>25-minute focused work sprints with built-in breaks to maximize productivity.</p>
+        </div>
+        <div class="feature-card">
+          <span class="icon">📹</span>
+          <h3>Webcam Accountability</h3>
+          <p>Optional video or screen share to stay mutually accountable during sessions.</p>
+        </div>
+        <div class="feature-card">
+          <span class="icon">📊</span>
+          <h3>Track Progress</h3>
+          <p>Monitor completed sessions and build your study streak over time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Session Panel -->
+  <section id="session-panel" class="session-panel hidden">
+    <div class="session-container">
+      <button class="close-btn" onclick="hideSessionPanel()">✕</button>
+      
+      <div class="session-content">
+        <!-- Mode Selection -->
+        <div id="mode-selection" class="session-mode">
+          <h2>Start Your Study Session</h2>
+          <button class="mode-btn" onclick="showCreateSession()">Create New Session</button>
+          <button class="mode-btn" onclick="showJoinSession()">Join Existing Session</button>
+        </div>
+
+        <!-- Create Session -->
+        <div id="create-session" class="session-form hidden">
+          <h2>Create a Study Session</h2>
+          <form onsubmit="createSession(event)">
+            <input type="text" placeholder="Session Subject (e.g., Math, Programming)" required>
+            <select required>
+              <option value="">Select Session Duration</option>
+              <option value="25">25 min (1 Pomodoro)</option>
+              <option value="50">50 min (2 Pomodoros)</option>
+              <option value="75">75 min (3 Pomodoros)</option>
+            </select>
+            <label>
+              <input type="checkbox"> Enable Webcam
+            </label>
+            <label>
+              <input type="checkbox"> Enable Screen Share
+            </label>
+            <button type="submit" class="btn btn-primary">Create Session</button>
+          </form>
+          <button class="btn btn-secondary" onclick="showCreateSession()">Back</button>
+        </div>
+
+        <!-- Join Session -->
+        <div id="join-session" class="session-form hidden">
+          <h2>Join a Study Session</h2>
+          <div id="available-sessions" class="sessions-list">
+            <!-- Available sessions will be populated here -->
+          </div>
+          <button class="btn btn-secondary" onclick="showJoinSession()">Back</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Active Session -->
+  <section id="active-session" class="active-session hidden">
+    <div class="session-main">
+      <div class="timer-section">
+        <h2 id="session-subject">Study Session</h2>
+        <div class="pomodoro-timer">
+          <div id="timer-display" class="timer-display">25:00</div>
+          <div class="timer-controls">
+            <button id="start-btn" class="btn btn-primary" onclick="startTimer()">Start</button>
+            <button id="pause-btn" class="btn btn-secondary hidden" onclick="pauseTimer()">Pause</button>
+            <button class="btn btn-danger" onclick="endSession()">End Session</button>
+          </div>
+        </div>
+        <div class="pomodoro-counter">
+          <p>Pomodoro: <span id="pomodoro-count">1</span>/3</p>
+        </div>
+      </div>
+
+      <div class="buddy-section">
+        <h3>Study Buddy</h3>
+        <div id="buddy-display" class="buddy-display">
+          <div class="placeholder">📹 Buddy's Video</div>
+        </div>
+        <div class="buddy-status">
+          <p id="buddy-name">Anonymous Buddy</p>
+          <p id="buddy-status-text">Connected</p>
+        </div>
+      </div>
+
+      <div class="chat-section">
+        <h3>Quick Chat</h3>
+        <div id="chat-messages" class="chat-messages"></div>
+        <div class="chat-input">
+          <input type="text" id="message-input" placeholder="Send a message...">
+          <button onclick="sendMessage()" class="btn btn-primary">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2024 StudySync - Procrastination Accountability Hub</p>
+  </footer>
+
+  <script src="accountability-hub.js"></script>
+</body>
+</html>
